@@ -162,8 +162,9 @@ table = res.copy()
 table["skills"] = table["skills"].map(", ".join)
 table = table.drop(columns=["dropped", "raw_count"])
 if hide_company:
-st.dataframe(table, use_container_width=True)
+    table = table.drop(columns=["company"])
 
+ st.dataframe(table, use_container_width=True)
 d1, d2 = st.columns(2)
 d1.download_button("⬇ Extracted skills per posting (CSV)", table.to_csv(index=False).encode("utf-8"),
                    "extracted_skills.csv", "text/csv")
